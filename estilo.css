@@ -1,0 +1,700 @@
+/* Importação da fonte do Google Fonts para um visual mais limpo */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* --- Variáveis de Cores --- */
+:root {
+    --cor-primaria: #228B22; /* Verde */
+    --cor-secundaria: #E67E22; /* Laranja */
+    --cor-fundo-claro: #f4f4f4;
+    --cor-fundo-escuro: #222;
+    --cor-texto-claro: #f4f4f4;
+    --cor-texto-escuro: #333;
+}
+
+/* --- Estilos Gerais --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-texto-escuro);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Estilos do Cabeçalho --- */
+.cabecalho-principal {
+    background: #fff;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.cabecalho-principal .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cabecalho-principal .logo img {
+    height: 50px;
+}
+
+.navegacao-principal ul {
+    list-style: none;
+    display: flex;
+}
+
+.navegacao-principal ul li {
+    margin-left: 20px;
+}
+
+.navegacao-principal ul li a {
+    text-decoration: none;
+    color: var(--cor-texto-escuro);
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efeito de linha ao passar o mouse */
+.navegacao-principal ul li a::after {
+    content: '';
+    position: absolute;
+    /* top: 100%;  -- Descomente se quiser a linha na parte de baixo do texto */
+    bottom: -5px; /* Ajusta a posição da linha, pode ser top ou bottom */
+    left: 50%; /* Centraliza a linha */
+    transform: translateX(-50%); /* Garante a centralização */
+    width: 0; /* Começa sem largura */
+    height: 2px;
+    background: var(--cor-primaria);
+    transition: width 0.3s ease-out, background-color 0.3s ease; /* Transição mais suave */
+}
+
+.navegacao-principal ul li a:hover {
+    color: var(--cor-primaria);
+}
+
+.navegacao-principal ul li a:hover::after {
+    width: 50%; /* Largura da linha ao passar o mouse (70% do link) */
+}
+
+/* --- Botão do Menu Hamburguer (para mobile) --- */
+.menu-alternador {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburguer {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--cor-texto-escuro);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.hamburguer::before,
+.hamburguer::after {
+    content: '';
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--cor-texto-escuro);
+    position: absolute;
+    transition: transform 0.3s ease;
+}
+
+.hamburguer::before {
+    top: -8px;
+}
+
+.hamburguer::after {
+    top: 8px;
+}
+
+/* --- Estilos do Banner Principal (Hero) --- */
+#hero {
+    position: relative;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--cor-texto-claro);
+    overflow: hidden;
+}
+
+#hero .conteudo-principal {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+#hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.btn-cta {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 15px 30px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: #D35400;
+}
+
+/* Estilos para a Imagem de Fundo */
+.imagem-hero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/imagens/banner-principal.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.imagem-hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* --- Estilos da Seção de Produtos em Destaque --- */
+#produtos-destaque {
+    padding: 60px 0;
+    text-align: center;
+}
+
+#produtos-destaque h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: var(--cor-primaria);
+}
+
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+    justify-content: center;
+}
+
+.card-produto {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-10px);
+}
+
+.card-produto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-produto h3 {
+    font-size: 1.5rem;
+    margin: 15px 0;
+    color: var(--cor-texto-escuro);
+}
+
+.card-produto .btn-secundario {
+    display: inline-block;
+    background: var(--cor-primaria);
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.card-produto .btn-secundario:hover {
+    background-color: #1a6f1a;
+}
+
+/* --- Estilos do Rodapé --- */
+.rodape-principal {
+    background-color: var(--cor-fundo-escuro);
+    color: var(--cor-texto-claro);
+    padding: 40px 0;
+}
+
+.rodape-principal .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.info-rodape {
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.info-rodape h3 {
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.info-rodape p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.links-uteis {
+    margin-bottom: 20px;
+}
+
+.links-uteis h4 {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.links-uteis ul {
+    list-style: none;
+}
+
+.links-uteis ul li {
+    margin-bottom: 8px;
+}
+
+.links-uteis ul li a {
+    text-decoration: none;
+    color: var(--cor-texto-claro);
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.links-uteis ul li a:hover {
+    color: var(--cor-primaria);
+}
+
+/* --- Botão Flutuante do WhatsApp --- */
+.whatsapp-flutuante {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: var(--cor-texto-claro);
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-flutuante:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-flutuante img {
+    width: 35px;
+    height: 35px;
+}
+
+/* Esconde o texto para não aparecer */
+.whatsapp-flutuante span {
+    display: none;
+}
+
+/* --- Media Queries (Responsividade) --- */
+@media (max-width: 768px) {
+    /* Estilos do Menu Hamburguer */
+    .navegacao-principal {
+        display: none; /* Escondido por padrão em mobile */
+        flex-direction: column; /* Itens um abaixo do outro */
+        width: 100%;
+        background: #fff;
+        position: absolute;
+        top: 70px; /* Ajuste para ficar abaixo do cabeçalho */
+        left: 0;
+        box-shadow: 0 4px 5px rgba(0,0,0,0.1);
+        padding: 10px 0;
+        z-index: 9; /* Garante que fique abaixo do cabeçalho, mas acima do conteúdo */
+    }
+
+    .navegacao-principal.ativo {
+        display: flex; /* Exibe quando a classe 'ativo' é adicionada pelo JS */
+    }
+
+    .navegacao-principal ul {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .navegacao-principal ul li {
+        margin: 10px 0;
+        text-align: center;
+        width: 100%; /* Ocupa a largura total para cada item */
+    }
+
+    .navegacao-principal ul li a {
+        padding: 10px 0; /* Mais espaço para clique */
+        display: block; /* Ocupa todo o espaço do li */
+        color: var(--cor-texto-escuro); /* Garante a cor correta */
+    }
+
+    .navegacao-principal ul li a:hover {
+        background-color: var(--cor-fundo-claro); /* Fundo leve ao passar o mouse */
+    }
+
+    .menu-alternador {
+        display: block; /* Exibe o botão do hamburguer em mobile */
+    }
+
+    /* Outros estilos de media query que já estavam: */
+    #hero {
+        height: 60vh;
+    }
+    #hero h1 {
+        font-size: 2rem;
+    }
+    #hero p {
+        font-size: 1rem;
+    }
+    .btn-cta {
+        padding: 12px 24px;
+    }
+
+    .rodape-principal .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .info-rodape, .links-uteis {
+        margin-bottom: 30px;
+    }
+
+    .whatsapp-flutuante {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+    .whatsapp-flutuante img {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* --- Estilos da Página 'Quem Somos' --- */
+.pagina-cabecalho {
+    background-color: #f4f4f4; /* Fundo cinza claro */
+    padding: 40px 0 20px 0;
+    text-align: center;
+}
+
+.pagina-cabecalho h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--cor-primaria); /* Verde da marca */
+    margin-bottom: 10px;
+}
+
+.pagina-cabecalho p {
+    font-size: 1.2rem;
+    color: var(--cor-texto-escuro);
+}
+
+/* Estilos para telas menores */
+@media (max-width: 768px) {
+    .pagina-cabecalho h1 {
+        font-size: 2.5rem;
+    }
+    .pagina-cabecalho p {
+        font-size: 1rem;
+    }
+}
+
+/* --- Estilos da Seção "Nossa História" --- */
+.nossa-historia {
+    padding: 40px 0;
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: center;
+    text-align: left;
+}
+
+.nossa-historia .historia-conteudo {
+    flex: 1;
+}
+
+.nossa-historia .historia-conteudo h2 {
+    font-size: 2rem;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+}
+
+.nossa-historia .historia-imagem {
+    flex: 1; /* Permite que a imagem ocupe o espaço restante */
+    max-width: 50%; /* Limita a largura máxima da imagem a 50% do container */
+    /* ou um valor fixo, ex: max-width: 400px; */
+}
+
+.nossa-historia .historia-imagem {
+    flex: 1; /* Permite que a imagem ocupe o espaço restante */
+    max-width: 50%; /* Limita a largura máxima da imagem a 50% do container */
+    /* ou um valor fixo, ex: max-width: 400px; */
+}
+
+.nossa-historia .historia-imagem img {
+    width: 100%; /* Garante que a imagem preencha o max-width definido */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: block; /* Remove possíveis espaços extras abaixo da imagem */
+}
+
+/* Responsividade da seção de história */
+@media (max-width: 768px) {
+    .pagina-cabecalho {
+        padding: 40px 0 15px 0; /* Mais ajuste para mobile */
+    }
+    .pagina-cabecalho h1 {
+        font-size: 2.5rem;
+    }
+    .pagina-cabecalho p {
+        font-size: 1rem;
+    }
+    .nossa-historia {
+        flex-direction: column;
+        text-align: center;
+    }
+    .nossa-historia .historia-imagem {
+        max-width: 80%;
+        margin-top: 30px;
+    }
+    .nossa-historia {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nossa-historia .historia-imagem {
+        max-width: 80%; /* Ajusta a largura da imagem em telas menores */
+        margin-top: 30px; /* Adiciona um espaço entre o texto e a imagem em mobile */
+    }
+}
+
+
+
+
+/* --- Estilos da Seção "Missão, Visão e Valores" --- */
+.missao-valores {
+    padding: 60px 0;
+    text-align: center;
+    background-color: var(--cor-fundo-claro);
+}
+
+.missao-valores h2 {
+    font-size: 2.5rem;
+    color: var(--cor-primaria);
+    margin-bottom: 40px;
+}
+
+.cards-valores {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card-valor {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-valor i {
+    font-size: 3rem;
+    color: var(--cor-secundaria);
+    margin-bottom: 20px;
+}
+
+.card-valor h3 {
+    font-size: 1.5rem;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 15px;
+}
+
+.card-valor p, .card-valor ul {
+    font-size: 1rem;
+    color: #666;
+    text-align: center;
+}
+
+.card-valor ul {
+    list-style: none;
+    padding: 0;
+}
+
+.card-valor ul li {
+    margin-bottom: 5px;
+}
+
+/* Responsividade da seção de valores */
+@media (max-width: 768px) {
+    .cards-valores {
+        flex-direction: column;
+    }
+    .card-valor {
+        margin-bottom: 20px;
+    }
+}
+
+/* --- Estilos da Seção "O Que Nos Diferencia" --- */
+.diferenciais {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.diferenciais h2 {
+    font-size: 2.5rem;
+    color: var(--cor-primaria);
+    margin-bottom: 40px;
+}
+
+.diferenciais ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center; /* Garante que os itens fiquem centralizados como um bloco */
+    margin: 0 auto;
+    max-width: 900px; /* Define uma largura máxima para a lista de diferenciais */
+    padding: 0;
+}
+
+.diferenciais ul li {
+    display: flex;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%; /* Ocupa 100% da largura máxima definida acima */
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.diferenciais ul li i {
+    font-size: 2rem;
+    color: var(--cor-secundaria);
+    margin-right: 20px;
+    flex-shrink: 0; /* Impede que o ícone encolha e desalinhe */
+}
+
+.diferenciais ul li h3 {
+    font-size: 1.5rem;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 5px;
+}
+
+.diferenciais ul li p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Responsividade da seção de diferenciais */
+@media (max-width: 768px) {
+    .diferenciais ul li {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    .diferenciais ul li i {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
+/* --- Botão Voltar ao Topo --- */
+.voltar-topo {
+    position: fixed;
+    bottom: 40px;
+    right: 110px; /* Afastado do botão do WhatsApp */
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto-claro);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    opacity: 0; /* Começa invisível */
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 90;
+}
+
+/* Exibe o botão quando a classe 'ativo' é adicionada pelo JS */
+.voltar-topo.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Responsividade do botão "Voltar ao Topo" */
+@media (max-width: 768px) {
+    .voltar-topo {
+        right: 80px; /* Ajusta a posição em mobile */
+        width: 40px;
+        height: 40px;
+    }
+}
