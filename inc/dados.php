@@ -1,6 +1,7 @@
 <?php
 /* Catálogo. Fonte: site anterior da Hidrozon e a página da empresa no GuiaLat.
-   Para usar foto real, salve em assets/imagens/ com o nome do produto. Ex.: tanque-de-salga.jpg */
+   Para usar foto real, salve em assets/imagens/ com o nome do produto. Ex.: tanque-de-salga.jpg
+   Mais fotos do mesmo produto: tanque-de-salga-2.jpg, tanque-de-salga-3.jpg, até -4. */
 $linhas = [
     'prateleiras' => 'Prateleiras para queijo',
     'tanques'     => 'Tanques de salga',
@@ -125,12 +126,12 @@ $produtos = [
   'banheiro-quimico' => [
     'linha' => 'banheiros', 'desenho' => 'banheiro', 'curto' => 'Banheiro químico',
     'nome' => 'Banheiro químico',
-    'titulo' => 'Banheiro químico em fibra de vidro | Hidrozon',
-    'descricao' => 'Banheiro químico completo em fibra de vidro, com vaso, mictório e ventilação. Atendemos todo o Brasil. Peça orçamento à Hidrozon.',
+    'titulo' => 'Banheiro químico para obras e eventos | Hidrozon',
+    'descricao' => 'Banheiro químico completo para obras, eventos e parques, com vaso, mictório e ventilação. Atendemos todo o Brasil. Peça orçamento à Hidrozon.',
     'resumo' => 'Completo, com vaso, mictório e ventilação.',
-    'texto' => ['Cabine completa em fibra de vidro, com vaso, mictório e ventilação. O interior foi projetado pensando no conforto e na higiene de quem usa.'],
-    'medidas' => [], 'ficha' => ['Inclui' => 'Vaso, mictório e ventilação', 'Material' => 'Fibra de vidro'],
-    'chaves' => 'banheiros?|quimico|sanitario portatil',
+    'texto' => ['Cabine completa, com vaso, mictório, porta-papel e ventilação. É indicada para obras, eventos, parques e áreas públicas.', 'O desenho facilita a limpeza e a sucção dos resíduos.'],
+    'medidas' => [], 'ficha' => ['Uso' => 'Obras, eventos, parques e áreas públicas', 'Inclui' => 'Vaso com caixa de detritos, mictório, porta-papel e ventilação', 'Versões' => 'Convencional, Luxo e PNE', 'Material' => 'Polietileno de alta densidade'],
+    'chaves' => 'banheiros?|quimico|sanitario portatil|eventos?|obras?|pne',
   ],
 ];
 $produtos = array_filter($produtos, fn($p) => empty($p['oculto']));

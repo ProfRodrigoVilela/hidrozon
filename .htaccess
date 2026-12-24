@@ -1,4 +1,4 @@
-# Hidrozon v2.2.0
+# Hidrozon v2.3.0
 Options -Indexes -MultiViews
 DirectoryIndex index.php
 ErrorDocument 404 /404.php

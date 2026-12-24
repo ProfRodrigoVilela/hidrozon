@@ -8,7 +8,9 @@ $esquema = [array_filter([
     '@type' => 'LocalBusiness', '@id' => SITE_URL . '/#empresa',
     'name' => 'Hidrozon Indústria e Comércio', 'url' => SITE_URL . '/', 'telephone' => WHATSAPP2 ? ['+' . WHATSAPP, '+' . WHATSAPP2] : '+' . WHATSAPP, 'email' => EMAIL,
     'description' => 'Fabricante de equipamentos em fibra de vidro para laticínios, tratamento de efluentes e banheiros químicos.',
-    'foundingDate' => '1987-05-15',
+    'foundingDate' => '1987',
+    'sameAs' => INSTAGRAM ? [INSTAGRAM] : '',
+    'image' => tem_imagem('compartilhar.jpg') ? SITE_URL . '/assets/imagens/compartilhar.jpg' : '',
     'address' => array_filter(['@type' => 'PostalAddress', 'streetAddress' => ENDERECO, 'addressLocality' => CIDADE, 'addressRegion' => UF, 'postalCode' => CEP, 'addressCountry' => 'BR']),
     'areaServed' => ['@type' => 'Country', 'name' => 'Brasil'],
     'logo' => tem_imagem('logo-hidrozon.png') ? SITE_URL . '/assets/imagens/logo-hidrozon.png' : '',
@@ -55,7 +57,7 @@ if (!empty($migalhas)) {
 <header class="topo">
   <div class="caixa">
     <a class="marca" href="/" aria-label="Hidrozon, página inicial">
-      <?php if (tem_imagem('logo-hidrozon.png')): ?><img src="/assets/imagens/logo-hidrozon.png" alt="Hidrozon" height="48"><?php else: ?>Hidrozon<?php endif; ?>
+      <?php if (tem_imagem('logo-hidrozon.png')): ?><img src="/assets/imagens/logo-hidrozon.png" alt="Hidrozon, investimento que transforma" width="513" height="147"><?php else: ?>Hidrozon<?php endif; ?>
     </a>
     <button class="abre-menu" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Principal">

@@ -12,7 +12,12 @@ $outros = array_slice(array_filter($produtos, fn($o, $k) => $k !== $id && $o['li
 <div class="bloco"><div class="caixa">
   <nav class="migalhas" aria-label="Você está em"><a href="/">Início</a> / <a href="/produtos-e-servicos">Produtos</a> / <span aria-current="page"><?= e($p['curto']) ?></span></nav>
   <div class="produto">
-    <div class="foto"><?= figura($id, $p, true) ?></div>
+    <div>
+      <div class="foto grande"><?= figura($id, $p, true) ?></div>
+      <?php $mais = array_filter([2, 3, 4], fn($n) => tem_imagem("$id-$n.jpg")); if ($mais): ?>
+      <ul class="fotos"><?php foreach ($mais as $n): ?><li><a href="/assets/imagens/<?= "$id-$n" ?>.jpg" target="_blank" aria-label="Ampliar foto <?= $n ?>"><?= figura("$id-$n", $p) ?></a></li><?php endforeach; ?></ul>
+      <?php endif; ?>
+    </div>
     <div>
       <h1><?= e($p['nome']) ?></h1>
       <?php foreach ($p['texto'] as $t): ?><p><?= e($t) ?></p><?php endforeach; ?>

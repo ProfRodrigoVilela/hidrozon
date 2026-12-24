@@ -16,7 +16,8 @@ $m = modelo();
       <div class="cena"><?= desenho('roda') ?></div>
       <?php endif; ?>
     </div>
-    <?php if ($m === 1): ?><div class="cena"><?= tem_imagem('banner-principal.jpg') ? '<img src="/assets/imagens/banner-principal.jpg" alt="Prateleiras de fibra de vidro da Hidrozon" width="800" height="600" fetchpriority="high">' : desenho('roda') ?></div>
+    <?php if ($m === 1): ?><div class="mosaico">
+      <?php foreach (['tanque-de-salga', 'prateleira-queijo-parmesao', 'estacao-de-tratamento-de-efluentes'] as $n => $id): ?><a href="<?= url_produto($id) ?>"><?= figura($id, $produtos[$id], $n === 0) ?></a><?php endforeach; ?></div>
     <?php elseif ($m === 2): ?><div class="trio">
       <?php foreach (['prateleira-queijo-mussarela' => 'Prateleiras', 'tanque-de-salga' => 'Tanques de salga', 'estacao-de-tratamento-de-efluentes' => 'Tratamento de efluentes'] as $id => $rotulo): ?>
       <a href="<?= $id === 'prateleira-queijo-mussarela' ? '/produtos-e-servicos#prateleiras' : url_produto($id) ?>"><?= figura($id, $produtos[$id], true) ?><span><?= $rotulo ?></span></a>

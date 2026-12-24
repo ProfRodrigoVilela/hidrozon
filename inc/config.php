@@ -1,6 +1,6 @@
 <?php
 /* Hidrozon — dados do site em um lugar só. Edite aqui. */
-const VERSAO   = '2.2.0';
+const VERSAO   = '2.3.0';
 
 /* Modelo visual: 1 = Queijaria, 2 = Indústria, 3 = Orçamento rápido.
    O cliente escolheu o modelo 1 em 24/12/2026. */
@@ -16,6 +16,7 @@ const ENDERECO = 'Avenida Dona Sara Kubitschek, Galpão Quadra 25, Parque JK';
 const CIDADE   = 'Luziânia';
 const UF       = 'GO';
 const CEP      = '72815-450';
+const INSTAGRAM = 'https://www.instagram.com/hidrozonluzgo';
 const CNPJ     = '';
 const GOOGLE_VERIFICACAO = '';          // código da meta tag do Search Console
 
@@ -32,7 +33,8 @@ function tem_imagem(string $arq): bool { return is_file(__DIR__ . '/../assets/im
 function url_produto(string $id): string { return '/produtos/' . $id; }
 function figura(string $id, array $p, bool $carregar_ja = false): string {
     if (tem_imagem($id . '.jpg')) {
-        return '<img src="/assets/imagens/' . $id . '.jpg" alt="' . e($p['nome']) . ' em fibra de vidro da Hidrozon" width="800" height="520"'
+        [$l, $h] = getimagesize(__DIR__ . '/../assets/imagens/' . $id . '.jpg');
+        return '<img src="/assets/imagens/' . $id . '.jpg" alt="' . e($p['nome']) . ' da Hidrozon" width="' . $l . '" height="' . $h . '"'
             . ($carregar_ja ? ' fetchpriority="high"' : ' loading="lazy"') . '>';
     }
     return desenho($p['desenho']);

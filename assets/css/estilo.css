@@ -1,4 +1,4 @@
-/* Hidrozon v2.2.0 — m1, m2 e m3 são os três modelos (ver MODELO em inc/config.php) */
+/* Hidrozon v2.3.0 — m1, m2 e m3 são os três modelos (ver MODELO em inc/config.php) */
 @font-face { font-family: Archivo; src: url(../fontes/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Figtree; src: url(../fontes/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: 'Barlow Condensed'; src: url(../fontes/barlow-condensed-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
@@ -29,7 +29,7 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 .topo .caixa { display: flex; align-items: center; justify-content: space-between; min-height: 72px; flex-wrap: wrap; }
 .marca { font-size: 1.65rem; font-weight: 800; letter-spacing: -.03em; color: var(--tinta); text-decoration: none; }
 .m1 .marca, .m2 .marca { color: var(--forte); } .m2 .marca { font-size: 2.1rem; letter-spacing: 0; }
-.marca img { height: 48px; width: auto; }
+.marca img { height: 58px; width: auto; }
 #menu { display: flex; gap: 28px; }
 #menu a { color: var(--tinta); text-decoration: none; font-weight: 600; padding: 10px 0; border-bottom: 3px solid transparent; }
 #menu a:hover, #menu a[aria-current] { border-color: var(--acao); }
@@ -40,6 +40,7 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 .abertura .fala > p { font-size: 1.2rem; margin: 20px 0 0; max-width: 34em; color: var(--sobre2); }
 .abertura .acoes { margin-top: 30px !important; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
 .abertura .link { color: var(--sobre); }
+.mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mosaico a:first-child { grid-column: 1/-1; } .mosaico img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--raio); aspect-ratio: 4/3; } .mosaico a:first-child img { aspect-ratio: 16/9; }
 .cena img { border-radius: var(--raio); }
 .m2 .abertura .caixa { grid-template-columns: 1fr; padding-bottom: 0; gap: 36px; }
 .m2 .fala { max-width: 860px; }
@@ -63,7 +64,7 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 .produtos h3 a { color: inherit; text-decoration: none; } .produtos h3 a::after { content: ''; position: absolute; inset: 0; }
 .produtos li:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
 .produtos p { color: var(--cinza); margin-top: 6px; font-size: 1rem; } .produtos .medida { color: var(--link); font-weight: 700; }
-.foto { width: 100%; aspect-ratio: 400/260; background: var(--claro); border-radius: var(--raio); overflow: hidden; margin-bottom: 14px; }
+.foto { width: 100%; aspect-ratio: 4/3; background: var(--claro); border-radius: var(--raio); overflow: hidden; margin-bottom: 14px; }
 .foto img { width: 100%; height: 100%; object-fit: cover; } .foto .desenho { padding: 16px; width: 100%; height: 100%; }
 .n1 .produtos { grid-template-columns: 1fr; margin-top: 16px; } .n2 .produtos { grid-template-columns: 1fr 1fr; margin-top: 16px; }
 .m2 .linha:not(.n1):not(.n2) .produtos { grid-template-columns: 1fr 1fr; gap: 0 40px; }
@@ -75,11 +76,12 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 details { border-bottom: 1px solid var(--linha); } summary { font-weight: 700; padding: 15px 0; cursor: pointer; } details p { padding-bottom: 18px; color: var(--cinza); max-width: 40em; }
 .migalhas { margin-bottom: 24px; font-size: .95rem; color: var(--cinza); }
 .produto { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; } .produto .foto { margin: 0; }
+.produto .foto.grande { margin: 0; } .fotos { list-style: none; padding: 0; margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--raio); }
 .produto h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); } .produto p { margin-top: 16px; } .produto .botao { margin-top: 26px; }
 table { border-collapse: collapse; width: 100%; margin-top: 20px; } th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--linha); }
 .rola { overflow-x: auto; } .rola table { min-width: 560px; }
 .texto > * + * { margin-top: 16px; } .texto h2 { margin-top: 38px; } .texto > p, .texto > ul { max-width: 40em; } .texto > .botao { margin-top: 28px; }
-.texto img { border-radius: var(--raio); max-width: 720px; width: 100%; }
+.texto img { border-radius: var(--raio); max-width: 460px; width: 100%; }
 .marcos { display: grid; grid-template-columns: auto 1fr; gap: 22px 32px; margin-top: 32px !important; max-width: 52em; }
 .marcos dt { font: 800 2rem/1.1 var(--titulo); } .marcos dd { max-width: 40em; }
 
@@ -117,7 +119,7 @@ input, textarea, select { font: inherit; font-size: 1rem; padding: 12px; border:
   .catalogo { grid-template-columns: minmax(0, 1fr); gap: 46px; } .linha.n2 { grid-column: auto; } .n2 .produtos { grid-template-columns: minmax(0, 1fr); } .m2 .linha:not(.n1):not(.n2) .produtos { grid-template-columns: 1fr; }
   .m2 .linha:not(.n1):not(.n2) li { grid-template-columns: 110px 1fr; }
   .trio { grid-template-columns: 1fr; } .trio a { flex-direction: row; align-items: center; } .trio svg, .trio img { width: 38%; padding: 12px; } .trio span { padding: 12px; }
-  .m3 .cena { display: none; }
+  .m3 .cena { display: none; } .marca img { height: 50px; }
   .marcos { grid-template-columns: 1fr; gap: 4px; } .marcos dd { margin-bottom: 20px; }
 }
 @media (max-width: 480px) {
