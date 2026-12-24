@@ -1,4 +1,4 @@
-/* Hidrozon v2.1.0 — m1, m2 e m3 são os três modelos (ver MODELO em inc/config.php) */
+/* Hidrozon v2.2.0 — m1, m2 e m3 são os três modelos (ver MODELO em inc/config.php) */
 @font-face { font-family: Archivo; src: url(../fontes/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Figtree; src: url(../fontes/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: 'Barlow Condensed'; src: url(../fontes/barlow-condensed-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
@@ -56,8 +56,8 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 .bloco { padding: 68px 0; } .claro { background: var(--claro); }
 .cor { background: var(--forte); color: var(--sobre); } .cor p { color: var(--sobre2); } .cor a { color: var(--sobre); }
 .chamada { font-size: 1.2rem; color: var(--cinza); margin: 16px 0 8px; max-width: 40em; }
-.catalogo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px 26px; } .linha { grid-column: 1/-1; } .linha.n1 { grid-column: auto; } h1 ~ .catalogo { margin-top: 44px; }
-.n1 h2 { font-size: 1.5rem; }
+.catalogo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 60px 26px; } .linha { grid-column: 1/-1; } .linha.n1 { grid-column: auto; } .linha.n2 { grid-column: span 2; } h1 ~ .catalogo { margin-top: 44px; }
+.n1 h2, .n2 h2 { font-size: 1.5rem; }
 .produtos { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 34px 26px; }
 .produtos li { position: relative; }
 .produtos h3 a { color: inherit; text-decoration: none; } .produtos h3 a::after { content: ''; position: absolute; inset: 0; }
@@ -65,10 +65,10 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 .produtos p { color: var(--cinza); margin-top: 6px; font-size: 1rem; } .produtos .medida { color: var(--link); font-weight: 700; }
 .foto { width: 100%; aspect-ratio: 400/260; background: var(--claro); border-radius: var(--raio); overflow: hidden; margin-bottom: 14px; }
 .foto img { width: 100%; height: 100%; object-fit: cover; } .foto .desenho { padding: 16px; width: 100%; height: 100%; }
-.n1 .produtos { grid-template-columns: 1fr; margin-top: 16px; }
-.m2 .linha:not(.n1) .produtos { grid-template-columns: 1fr 1fr; gap: 0 40px; }
-.m2 .linha:not(.n1) li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; border-top: 1px solid var(--linha); padding: 16px 0; }
-.m2 .linha:not(.n1) .foto { margin: 0; } .m2 .linha:not(.n1) .desenho { padding: 6px; }
+.n1 .produtos { grid-template-columns: 1fr; margin-top: 16px; } .n2 .produtos { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+.m2 .linha:not(.n1):not(.n2) .produtos { grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.m2 .linha:not(.n1):not(.n2) li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; border-top: 1px solid var(--linha); padding: 16px 0; }
+.m2 .linha:not(.n1):not(.n2) .foto { margin: 0; } .m2 .linha:not(.n1):not(.n2) .desenho { padding: 6px; }
 .m3 .produtos li { background: var(--claro); border-radius: var(--raio); padding: 14px 18px 22px; } .m3 .foto { background: none; }
 
 .duas { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; } .iguais { grid-template-columns: 1fr 1fr; }
@@ -114,8 +114,8 @@ input, textarea, select { font: inherit; font-size: 1rem; padding: 12px; border:
   #menu { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 16px; } #menu.aberto { display: flex; }
   .abertura .caixa, .duas, .produto, .rodape .caixa { grid-template-columns: 1fr; gap: 32px; }
   .abertura .caixa, .bloco { padding-block: 46px; }
-  .catalogo { grid-template-columns: minmax(0, 1fr); gap: 46px; } .m2 .linha:not(.n1) .produtos { grid-template-columns: 1fr; }
-  .m2 .linha:not(.n1) li { grid-template-columns: 110px 1fr; }
+  .catalogo { grid-template-columns: minmax(0, 1fr); gap: 46px; } .linha.n2 { grid-column: auto; } .n2 .produtos { grid-template-columns: minmax(0, 1fr); } .m2 .linha:not(.n1):not(.n2) .produtos { grid-template-columns: 1fr; }
+  .m2 .linha:not(.n1):not(.n2) li { grid-template-columns: 110px 1fr; }
   .trio { grid-template-columns: 1fr; } .trio a { flex-direction: row; align-items: center; } .trio svg, .trio img { width: 38%; padding: 12px; } .trio span { padding: 12px; }
   .m3 .cena { display: none; }
   .marcos { grid-template-columns: 1fr; gap: 4px; } .marcos dd { margin-bottom: 20px; }

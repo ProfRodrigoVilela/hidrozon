@@ -50,7 +50,9 @@ $produtos = [
     'medidas' => [], 'ficha' => ['Uso' => 'Maturação ventilada de queijo gorgonzola', 'Peso das peças' => '3 kg a 4 kg', 'Material' => 'Fibra de vidro'],
     'chaves' => 'gorgonzola|mofo azul',
   ],
+  /* Escondido até o cliente confirmar o nome certo. Para mostrar, apague a linha 'oculto'. */
   'prateleira-queijo-montanhes' => [
+    'oculto' => true,
     'linha' => 'prateleiras', 'desenho' => 'roda', 'curto' => 'Queijo montanhês',
     'nome' => 'Prateleira para maturação de queijo montanhês',
     'titulo' => 'Prateleira para queijo montanhês de 3 a 4 kg | Hidrozon',
@@ -110,17 +112,28 @@ $produtos = [
     'medidas' => [], 'ficha' => ['Uso' => 'Tratamento de efluentes', 'Vazão' => '2 m³/h a 12 m³/h', 'Para quem' => 'Laticínios, indústrias e condomínios', 'Material' => 'Fibra de vidro de alta resistência'],
     'chaves' => 'ete|efluentes?|esgoto|estacao|tratamento',
   ],
+  'estacao-elevatoria-de-esgoto' => [
+    'linha' => 'efluentes', 'desenho' => 'elevatoria', 'curto' => 'Estação elevatória (EEE)',
+    'nome' => 'Estação elevatória de esgoto (EEE)',
+    'titulo' => 'Estação elevatória de esgoto (EEE) em fibra | Hidrozon',
+    'descricao' => 'Estação elevatória de esgoto (EEE) em fibra de vidro, para bombear o esgoto até a rede ou a estação de tratamento. Peça orçamento à Hidrozon.',
+    'resumo' => 'Bombeia o esgoto de um ponto baixo até a rede ou a estação de tratamento.',
+    'texto' => ['Quando o terreno não deixa o esgoto escoar sozinho, a estação elevatória junta o esgoto em um poço e bombeia até a rede coletora ou a estação de tratamento.', 'O tamanho depende da vazão, do desnível e da distância até o ponto de descarga. Mande esses dados para a equipe avaliar o seu caso.'],
+    'medidas' => [], 'ficha' => ['Uso' => 'Bombeamento de esgoto', 'Material' => 'Fibra de vidro'],
+    'chaves' => 'eee|estacao elevatoria|elevatorias?|bombeamento|bombear',
+  ],
   'banheiro-quimico' => [
     'linha' => 'banheiros', 'desenho' => 'banheiro', 'curto' => 'Banheiro químico',
     'nome' => 'Banheiro químico',
     'titulo' => 'Banheiro químico em fibra de vidro | Hidrozon',
-    'descricao' => 'Banheiro químico completo em fibra de vidro, com vaso, mictório e ventilação. Fabricado em Luziânia, GO. Peça orçamento à Hidrozon.',
+    'descricao' => 'Banheiro químico completo em fibra de vidro, com vaso, mictório e ventilação. Atendemos todo o Brasil. Peça orçamento à Hidrozon.',
     'resumo' => 'Completo, com vaso, mictório e ventilação.',
     'texto' => ['Cabine completa em fibra de vidro, com vaso, mictório e ventilação. O interior foi projetado pensando no conforto e na higiene de quem usa.'],
     'medidas' => [], 'ficha' => ['Inclui' => 'Vaso, mictório e ventilação', 'Material' => 'Fibra de vidro'],
     'chaves' => 'banheiros?|quimico|sanitario portatil',
   ],
 ];
+$produtos = array_filter($produtos, fn($p) => empty($p['oculto']));
 
 /* Usadas na página inicial e no chat ("chaves" são as palavras que o chat reconhece) */
 $perguntas = [
@@ -128,5 +141,5 @@ $perguntas = [
   ['p' => 'Vocês atendem fora de Goiás?', 'r' => 'Sim, a Hidrozon atende todo o Brasil. O frete é calculado no orçamento, conforme a cidade.', 'chaves' => 'entregam?|entregas?|frete|enviam?|brasil|estado|atendem|regiao'],
   ['p' => 'Por que usar fibra de vidro no laticínio?', 'r' => 'A fibra de vidro não enferruja, resiste ao sal e à umidade, e a superfície lisa facilita a limpeza.', 'chaves' => 'fibra|material|inox|madeira|enferruja|limpar|limpeza|higiene|higienizar|vantagem|vantagens'],
   ['p' => 'Fazem medida diferente das que estão no site?', 'r' => 'Mande a medida que você precisa. A equipe confirma se dá para fazer e já responde com o orçamento.', 'chaves' => 'sob medida|personalizad[oa]s?|especial|outra medida|outro tamanho'],
-  ['p' => 'Onde fica a Hidrozon?', 'r' => 'Na ' . ENDERECO . ', em ' . CIDADE . ', ' . UF . '. Combine a visita antes pelo WhatsApp.', 'chaves' => 'onde|endereco|fica|visitar|visita|localizacao|luziania'],
+  ['p' => 'Onde fica a Hidrozon?', 'r' => 'Na ' . ENDERECO . ', em ' . CIDADE . ', ' . UF . '. Antes de ir até lá, fale com a gente pelo WhatsApp.', 'chaves' => 'onde|endereco|fica|visitar|visita|localizacao|luziania'],
 ];

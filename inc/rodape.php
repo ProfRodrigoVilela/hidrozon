@@ -14,6 +14,7 @@ foreach ($produtos as $id => $p) {
     </div>
     <address>
       <a href="<?= e(zap()) ?>" target="_blank" rel="noopener">WhatsApp <?= TELEFONE ?></a>
+      <?php if (WHATSAPP2): ?><a href="<?= e(zap('Olá! Vim pelo site da Hidrozon.', WHATSAPP2)) ?>" target="_blank" rel="noopener">WhatsApp <?= TELEFONE2 ?></a><?php endif; ?>
       <a href="mailto:<?= e(EMAIL) ?>"><?= e(EMAIL) ?></a>
       <p><?= e(ENDERECO) ?><br><?= e(CIDADE . ', ' . UF . (CEP ? ', CEP ' . CEP : '')) ?></p>
     </address>
@@ -21,6 +22,7 @@ foreach ($produtos as $id => $p) {
       <a href="/produtos-e-servicos#prateleiras">Prateleiras para queijo</a>
       <a href="/produtos/tanque-de-salga">Tanque de salga</a>
       <a href="/produtos/estacao-de-tratamento-de-efluentes">Estação de tratamento de efluentes</a>
+      <a href="/produtos/estacao-elevatoria-de-esgoto">Estação elevatória de esgoto</a>
       <a href="/produtos/banheiro-quimico">Banheiro químico</a>
     </nav>
     <p class="direitos">© <?= date('Y') ?> Hidrozon. Todos os direitos reservados. <span>v<?= VERSAO ?></span></p>

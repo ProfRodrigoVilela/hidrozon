@@ -36,7 +36,16 @@
     conversa.scrollTop = conversa.scrollHeight;
   }
 
-  const achaProduto = (t) => D.produtos.find((p) => limpo(p.curto) === limpo(t) || limpo(p.nome) === limpo(t)) || D.produtos.find((p) => tem(t, p.chaves));
+  const achaProduto = (t) => D.produtos.find((p) => limpo(p.curto) === limpo(t) || limpo(p.nome) === limpo(t)) || maisParecido(t);
+  /* Vale a palavra mais específica: "estação elevatória" ganha de "estação" */
+  function maisParecido(t) {
+    let melhor, tamanho = 0;
+    for (const p of D.produtos) {
+      const m = limpo(t).match(new RegExp('\\b(' + p.chaves + ')\\b'));
+      if (m && m[1].length > tamanho) { melhor = p; tamanho = m[1].length; }
+    }
+    return melhor;
+  }
   const nomes = () => D.produtos.map((p) => p.curto);
 
   /* ---- Orçamento, um passo por vez ---- */

@@ -6,7 +6,7 @@ $menu = ['/' => 'Início', '/produtos-e-servicos' => 'Produtos', '/quem-somos' =
 $fontes = [1 => ['archivo'], 2 => ['barlow-condensed-700', 'figtree'], 3 => ['figtree']][modelo()];
 $esquema = [array_filter([
     '@type' => 'LocalBusiness', '@id' => SITE_URL . '/#empresa',
-    'name' => 'Hidrozon Indústria e Comércio', 'url' => SITE_URL . '/', 'telephone' => '+' . WHATSAPP, 'email' => EMAIL,
+    'name' => 'Hidrozon Indústria e Comércio', 'url' => SITE_URL . '/', 'telephone' => WHATSAPP2 ? ['+' . WHATSAPP, '+' . WHATSAPP2] : '+' . WHATSAPP, 'email' => EMAIL,
     'description' => 'Fabricante de equipamentos em fibra de vidro para laticínios, tratamento de efluentes e banheiros químicos.',
     'foundingDate' => '1987-05-15',
     'address' => array_filter(['@type' => 'PostalAddress', 'streetAddress' => ENDERECO, 'addressLocality' => CIDADE, 'addressRegion' => UF, 'postalCode' => CEP, 'addressCountry' => 'BR']),

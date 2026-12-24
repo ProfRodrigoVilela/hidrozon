@@ -9,7 +9,7 @@ $m = modelo();
   <div class="caixa">
     <div class="fala">
       <h1><?= [1 => 'Prateleiras e tanques de fibra de vidro para laticínios', 2 => 'Equipamentos em fibra de vidro para laticínios e indústrias', 3 => 'Peça seu orçamento de equipamentos em fibra de vidro'][$m] ?></h1>
-      <p>Fabricamos prateleiras de maturação, tanques de salga, estações de tratamento de efluentes e banheiros químicos. Empresa fundada em 1987, com atendimento em todo o Brasil.</p>
+      <p>Fabricamos prateleiras de maturação, tanques de salga, estações de tratamento, elevatórias de esgoto e banheiros químicos. Empresa fundada em 1987, com atendimento em todo o Brasil.</p>
       <?php if ($m !== 3): ?>
       <p class="acoes"><a class="botao" href="<?= e(zap()) ?>" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a> <a class="link" href="/produtos-e-servicos">Ver produtos</a></p>
       <?php else: ?>
