@@ -20,10 +20,8 @@ function desenho(string $tipo): string {
             . '<path d="M208 74v170M226 74v170' . implode('', array_map(fn($y) => "M208 {$y}h18", range(90, 230, 20))) . '" stroke="#5f726e" stroke-width="4"/>'
             . '<path d="M330 232h50v12h-50z" fill="#79b9c9"/>';
     } elseif ($tipo === 'elevatoria') {
-        $s = '<svg class="desenho" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><path d="M20 92h360v158H20z" fill="#b99b72"/><path d="M20 84h360v12H20z" fill="#5d8f55"/>'
-            . '<path d="M132 70h136v168H132z" fill="#edf3f1"/><path d="M222 70h46v168h-46z" fill="#c4d3cf"/><path d="M120 58h160v14H120z" fill="#5f726e"/><path d="M176 48h48v10h-48z" fill="#5f726e"/>'
-            . '<path d="M142 170h116v58H142z" fill="#79b9c9"/><path d="M20 128h122v16H20z" fill="#7f918d"/><path d="M142 144q12 6 12 26h-8z" fill="#79b9c9"/>'
-            . '<path d="M208 206V112h172" fill="none" stroke="#2f7f94" stroke-width="12"/><path d="M188 192h40v34h-40z" fill="#1f5b6b"/><path d="M194 182h28v10h-28z" fill="#17323b"/><path d="M322 100l22 12l-22 12z" fill="#fff"/>';
+        /* Figura genérica de propósito: o cliente pediu para não mostrar detalhe técnico deste produto. */
+        $s .= '<path d="M130 76h140v164H130z" fill="#edf3f1"/><path d="M226 76h44v164h-44z" fill="#c4d3cf"/><path d="M120 60h160v18H120z" fill="#8a9c97"/><path d="M130 118h140v5H130zM130 192h140v5H130z" fill="#a9bbb6"/>';
     } elseif ($tipo === 'banheiro') {
         $s .= '<path d="M126 48h148v196H126z" fill="#2f7f94"/><path d="M236 48h38v196h-38z" fill="#1f5b6b"/><path d="M114 38q86 -30 172 0v14H114z" fill="#edf3f1"/><path d="M114 46h172v6H114z" fill="#b3c4c0"/>'
             . '<path d="M144 66h84v178h-84z" fill="#edf3f1"/><path d="M156 80h60v7h-60zM156 93h60v7h-60zM156 106h60v7h-60z" fill="#a9bbb6"/>'

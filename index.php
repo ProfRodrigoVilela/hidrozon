@@ -17,7 +17,7 @@ $m = modelo();
       <?php endif; ?>
     </div>
     <?php if ($m === 1): ?><div class="mosaico">
-      <?php foreach (['tanque-de-salga', 'prateleira-queijo-parmesao', 'estacao-de-tratamento-de-efluentes'] as $n => $id): ?><a href="<?= url_produto($id) ?>"><?= figura($id, $produtos[$id], $n === 0) ?></a><?php endforeach; ?></div>
+      <?php foreach (['tanque-de-salga' => 'Tanque de salga', 'prateleira-queijo-parmesao' => 'Prateleira de maturação', 'estacao-de-tratamento-de-efluentes' => 'Estação de tratamento'] as $id => $rotulo): ?><a href="<?= url_produto($id) ?>"><?= figura($id, $produtos[$id], $id === 'tanque-de-salga') ?><span><?= $rotulo ?></span></a><?php endforeach; ?></div>
     <?php elseif ($m === 2): ?><div class="trio">
       <?php foreach (['prateleira-queijo-mussarela' => 'Prateleiras', 'tanque-de-salga' => 'Tanques de salga', 'estacao-de-tratamento-de-efluentes' => 'Tratamento de efluentes'] as $id => $rotulo): ?>
       <a href="<?= $id === 'prateleira-queijo-mussarela' ? '/produtos-e-servicos#prateleiras' : url_produto($id) ?>"><?= figura($id, $produtos[$id], true) ?><span><?= $rotulo ?></span></a>

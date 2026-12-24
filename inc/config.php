@@ -1,6 +1,6 @@
 <?php
 /* Hidrozon — dados do site em um lugar só. Edite aqui. */
-const VERSAO   = '2.3.0';
+const VERSAO   = '2.3.1';
 
 /* Modelo visual: 1 = Queijaria, 2 = Indústria, 3 = Orçamento rápido.
    O cliente escolheu o modelo 1 em 24/12/2026. */

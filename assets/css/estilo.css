@@ -1,4 +1,4 @@
-/* Hidrozon v2.3.0 — m1, m2 e m3 são os três modelos (ver MODELO em inc/config.php) */
+/* Hidrozon v2.3.1 — m1, m2 e m3 são os três modelos (ver MODELO em inc/config.php) */
 @font-face { font-family: Archivo; src: url(../fontes/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Figtree; src: url(../fontes/figtree.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: 'Barlow Condensed'; src: url(../fontes/barlow-condensed-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
@@ -40,7 +40,7 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 .abertura .fala > p { font-size: 1.2rem; margin: 20px 0 0; max-width: 34em; color: var(--sobre2); }
 .abertura .acoes { margin-top: 30px !important; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
 .abertura .link { color: var(--sobre); }
-.mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mosaico a:first-child { grid-column: 1/-1; } .mosaico img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--raio); aspect-ratio: 4/3; } .mosaico a:first-child img { aspect-ratio: 16/9; }
+.mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mosaico a { position: relative; } .mosaico span { position: absolute; left: 8px; bottom: 8px; background: #fff; color: var(--tinta); font-weight: 700; font-size: .95rem; line-height: 1.2; padding: 5px 10px; border-radius: 5px; } .mosaico a:first-child { grid-column: 1/-1; } .mosaico img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--raio); aspect-ratio: 4/3; } .mosaico a:first-child img { aspect-ratio: 16/9; }
 .cena img { border-radius: var(--raio); }
 .m2 .abertura .caixa { grid-template-columns: 1fr; padding-bottom: 0; gap: 36px; }
 .m2 .fala { max-width: 860px; }

@@ -1,6 +1,6 @@
 # Site da Hidrozon
 
-Versão atual: **2.3.0**. Site em PHP puro, sem banco de dados, feito para hospedagem com Apache.
+Versão atual: **2.3.1**. Site em PHP puro, sem banco de dados, feito para hospedagem com Apache.
 
 ## O que editar
 
@@ -29,6 +29,7 @@ A pasta pública na KingHost é `www`. Suba tudo para ela, incluindo o `.htacces
 
 ## Histórico
 
+- **2.3.1**: figura e texto da estação elevatória sem detalhe técnico, a pedido do cliente; nome do tanque de salga corrigido; medidas mais claras e legenda nas fotos da abertura.
 - **2.3.0**: logo oficial, fotos reais, galeria nas páginas de produto, história e missão conforme os documentos da empresa, Instagram e imagem para compartilhamento.
 - **2.2.0**: respostas do cliente aplicadas: modelo 1, dois WhatsApps, CEP e estação elevatória de esgoto. Prateleira "montanhês" escondida até confirmar o nome.
 - **2.1.0**: catálogo completo com 11 páginas de produto, chat de dúvidas e orçamento, três modelos visuais, guia de prateleiras, história da empresa, sitemap automático e redirecionamento dos endereços antigos.

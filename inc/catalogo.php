@@ -9,7 +9,7 @@
       <div>
         <h3><a href="<?= url_produto($id) ?>"><?= e($p['nome']) ?></a></h3>
         <p><?= e($p['resumo']) ?></p>
-        <?php if ($p['medidas']): ?><p class="medida"><?= count($p['medidas']) > 1 ? count($p['medidas']) . ' tamanhos: ' . e($p['medidas'][0]) . ' a ' . e(end($p['medidas'])) : e($p['medidas'][0]) ?></p><?php endif; ?>
+        <?php if ($p['medidas']): ?><p class="medida"><?= count($p['medidas']) > 1 ? ($p['linha'] === 'tanques' ? 'Capacidade' : 'Medidas') . ': de ' . e($p['medidas'][0]) . ' até ' . e(end($p['medidas'])) : 'Medida: ' . e($p['medidas'][0]) ?></p><?php endif; ?>
       </div>
     </li>
   <?php endforeach; ?>
